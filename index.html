@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>IT-Доктор | Компьютерная помощь в Пятигорске и Железноводске — выезд на дом 24/7</title>
+    <meta name="description" content="Компьютерная помощь в Пятигорске и Железноводске. Настройка ПК, удаление вирусов, установка Windows и программ, чистка, ремонт. Выезд мастера за 30 минут. Звоните: 8 (988) 118-69-44">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome 6.4 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        electric: {
+                            50: '#E6F0FF',
+                            100: '#CCE0FF',
+                            500: '#0066FF',
+                            600: '#0052CC',
+                            700: '#003D99',
+                            900: '#001F4D',
+                        },
+                        neon: {
+                            cyan: '#00D9FF',
+                            green: '#10B981',
+                            purple: '#8B5CF6',
+                        },
+                        deep: {
+                            900: '#0A0E27',
+                            800: '#111634',
+                            700: '#1A2047',
+                        },
+                        slate: {
+                            50: '#F8FAFC',
+                            100: '#F1F5F9',
+                            200: '#E2E8F0',
+                        }
+                    },
+                    fontFamily: {
+                        display: ['Space Grotesk', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-dot': 'pulseDot 2s ease-in-out infinite',
+                        'slide-right': 'slideRight 30s linear infinite',
+                        'blink': 'blink 1s step-end infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                        'glow': 'glow 2s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        pulseDot: {
+                            '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+                            '50%': { opacity: '0.5', transform: 'scale(1.3)' },
+                        },
+                        slideRight: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        },
+                        blink: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0' },
+                        },
+                        glow: {
+                            '0%, 100%': { boxShadow: '0 0 20px rgba(0, 102, 255, 0.3)' },
+                            '50%': { boxShadow: '0 0 40px rgba(0, 217, 255, 0.5)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F8FAFC;
+            color: #0A0E27;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Градиентный текст */
+        .text-gradient {
+            background: linear-gradient(135deg, #0066FF 0%, #00D9FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .text-gradient-neon {
+            background: linear-gradient(135deg, #00D9FF 0%, #10B981 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Reveal анимация */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Preloader */
+        .preloader {
+            position: fixed;
+            inset: 0;
+            background: #0A0E27;
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        .preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .loader-cpu {
+            width: 80px;
+            height: 80px;
+            border: 3px solid #0066FF;
+            border-radius: 12px;
+            position: relative;
+            animation: cpuPulse 1.5s ease-in-out infinite;
+        }
+        .loader-cpu::before {
+            content: '';
+            position: absolute;
+            inset: 10px;
+            background: linear-gradient(135deg, #0066FF, #00D9FF);
+            border-radius: 6px;
+            animation: cpuInner 1.5s ease-in-out infinite;
+        }
+        .loader-cpu::after {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            background: #00D9FF;
+            border-radius: 50%;
+            box-shadow: 
+                -15px 0 0 #00D9FF,
+                15px 0 0 #00D9FF,
+                0 88px 0 #00D9FF,
+                -15px 88px 0 #00D9FF,
+                15px 88px 0 #00D9FF;
+        }
+        @keyframes cpuPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        @keyframes cpuInner {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+        .loader-text {
+            font-family: 'JetBrains Mono', monospace;
+            color: #00D9FF;
+            margin-top: 30px;
+            font-size: 14px;
+            letter-spacing: 0.1em;
+        }
+        .loader-text::after {
+            content: '_';
+            animation: blink 1s step-end infinite;
+        }
+
+        /* Circuit pattern background */
+        .circuit-bg {
+            background-image: 
+                linear-gradient(rgba(0, 102, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 102, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .circuit-bg-dark {
+            background-image: 
+                linear-gradient(rgba(0, 217, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 217, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Glassmorphism */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 102, 255, 0.1);
+        }
+
+        .glass-dark {
+            background: rgba(10, 14, 39, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 217, 255, 0.15);
+        }
+
+        /* Service card */
+        .service-card {
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #0066FF, #00D9FF);
+            transition: width 0.4s ease;
+        }
+        .service-card:hover::before {
+            width: 100%;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 102, 255, 0.2);
+            border-color: rgba(0, 102, 255, 0.3);
+        }
+        .service-card:hover .service-icon {
+            background: linear-gradient(135deg, #0066FF, #00D9FF);
+            color: white;
+            transform: scale(1.1) rotate(-5deg);
+        }
+        .service-icon {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Button styles */
+        .btn-primary {
+            background: linear-gradient(135deg, #0066FF 0%, #0052CC 100%);
+            color: white;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -5px rgba(0, 102, 255, 0.4);
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 217, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px -5px rgba(0, 102, 255, 0.5);
+        }
+
+        .btn-outline {
+            border: 2px solid #0066FF;
+            color: #0066FF;
+            transition: all 0.3s ease;
+        }
+        .btn-outline:hover {
+            background: #0066FF;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-neon {
+            background: linear-gradient(135deg, #00D9FF 0%, #10B981 100%);
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px -5px rgba(0, 217, 255, 0.4);
+        }
+        .btn-neon:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px -5px rgba(0, 217, 255, 0.5);
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.375rem 1rem;
+            background: rgba(0, 102, 255, 0.08);
+            color: #0066FF;
+            border: 1px solid rgba(0, 102, 255, 0.15);
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Stat counter */
+        .stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 3rem;
+            line-height: 1;
+            background: linear-gradient(135deg, #0066FF 0%, #00D9FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Price card */
+        .price-row {
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+        .price-row:hover {
+            background: rgba(0, 102, 255, 0.03);
+            border-left-color: #0066FF;
+            padding-left: 1.5rem;
+        }
+
+        /* Step card */
+        .step-card {
+            position: relative;
+        }
+        .step-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 5rem;
+            line-height: 1;
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.1) 0%, rgba(0, 217, 255, 0.05) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            z-index: 0;
+        }
+
+        /* Master card */
+        .master-card {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .master-card:hover {
+            transform: translateY(-8px);
+        }
+        .master-card:hover .master-image {
+            transform: scale(1.08);
+        }
+        .master-image {
+            transition: transform 0.6s ease;
+        }
+
+        /* FAQ */
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+        .faq-content.open {
+            max-height: 500px;
+        }
+
+        /* Ticker */
+        .ticker-wrap {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .ticker {
+            display: inline-block;
+            animation: slideRight 30s linear infinite;
+        }
+
+        /* Terminal code block */
+        .terminal {
+            background: #0A0E27;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .terminal-header {
+            background: #111634;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        /* Mobile bottom bar */
+        .mobile-bottom-bar {
+            box-shadow: 0 -10px 40px rgba(0, 102, 255, 0.15);
+        }
+
+        /* Hover lift */
+        .hover-lift {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Stagger delays */
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+        .stagger-3 { transition-delay: 0.3s; }
+        .stagger-4 { transition-delay: 0.4s; }
+
+        /* Online indicator */
+        .online-dot {
+            width: 8px;
+            height: 8px;
+            background: #10B981;
+            border-radius: 50%;
+            animation: pulseDot 2s ease-in-out infinite;
+            box-shadow: 0 0 10px #10B981;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F1F5F9; }
+        ::-webkit-scrollbar-thumb { background: #0066FF; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00D9FF; }
+
+        /* Blob decoration */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        /* Code line decoration */
+        .code-line::before {
+            content: '>';
+            color: #00D9FF;
+            margin-right: 8px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Feature icon box */
+        .feature-icon {
+            position: relative;
+        }
+        .feature-icon::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            background: linear-gradient(135deg, #0066FF, #00D9FF);
+            border-radius: inherit;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: -1;
+            filter: blur(10px);
+        }
+        .feature-icon:hover::after {
+            opacity: 0.5;
+        }
+
+        /* Review card */
+        .review-card {
+            position: relative;
+        }
+        .review-card::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 6rem;
+            line-height: 1;
+            color: rgba(0, 102, 255, 0.08);
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-electric-500 selection:text-white">
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="loader-cpu"></div>
+        <div class="loader-text">ИНИЦИАЛИЗАЦИЯ СИСТЕМЫ</div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-500 bg-white/90 backdrop-blur-md" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="relative w-11 h-11 bg-gradient-to-br from-electric-500 to-neon-cyan rounded-xl flex items-center justify-center overflow-hidden group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-microchip text-white text-lg"></i>
+                        <div class="absolute top-1 right-1 w-2 h-2 bg-neon-green rounded-full animate-pulse-dot"></div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display text-xl text-deep-900 tracking-tight leading-none">IT-Доктор</span>
+                        <span class="text-[10px] text-electric-500 tracking-[0.2em] uppercase mt-0.5 font-mono">Computer Help</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-7">
+                    <a href="#services" class="text-sm font-semibold text-deep-900 hover:text-electric-500 transition-colors">Услуги</a>
+                    <a href="#prices" class="text-sm font-semibold text-deep-900 hover:text-electric-500 transition-colors">Цены</a>
+                    <a href="#how" class="text-sm font-semibold text-deep-900 hover:text-electric-500 transition-colors">Как работаем</a>
+                    <a href="#masters" class="text-sm font-semibold text-deep-900 hover:text-electric-500 transition-colors">Мастера</a>
+                    <a href="#reviews" class="text-sm font-semibold text-deep-900 hover:text-electric-500 transition-colors">Отзывы</a>
+                    <a href="#contacts" class="text-sm font-semibold text-deep-900 hover:text-electric-500 transition-colors">Контакты</a>
+                </div>
+
+                <!-- CTA -->
+                <div class="flex items-center gap-3">
+                    <a href="tel:89881186944" class="hidden xl:flex items-center gap-2 text-deep-900 hover:text-electric-500 transition-colors">
+                        <div class="online-dot"></div>
+                        <span class="font-semibold">8 (988) 118-69-44</span>
+                    </a>
+                    <a href="#signup" class="btn-primary font-semibold py-2.5 px-5 rounded-xl text-sm hidden md:inline-flex items-center gap-2">
+                        Вызвать мастера
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                    <button class="lg:hidden text-deep-900 text-2xl p-2" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="hidden lg:hidden bg-white border-t border-slate-200 absolute w-full shadow-lg" id="mobile-menu">
+            <div class="px-6 py-6 space-y-4 flex flex-col">
+                <a href="#services" class="text-base font-semibold text-deep-900 hover:text-electric-500" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Услуги</a>
+                <a href="#prices" class="text-base font-semibold text-deep-900 hover:text-electric-500" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Цены</a>
+                <a href="#how" class="text-base font-semibold text-deep-900 hover:text-electric-500" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Как работаем</a>
+                <a href="#masters" class="text-base font-semibold text-deep-900 hover:text-electric-500" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Мастера</a>
+                <a href="#reviews" class="text-base font-semibold text-deep-900 hover:text-electric-500" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Отзывы</a>
+                <a href="#contacts" class="text-base font-semibold text-deep-900 hover:text-electric-500" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Контакты</a>
+                <a href="tel:89881186944" class="mt-2 w-full btn-primary font-semibold py-3.5 rounded-xl text-center flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-phone"></i> 8 (988) 118-69-44
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden bg-slate-50 circuit-bg">
+        <!-- Decorative blobs -->
+        <div class="blob w-96 h-96 bg-electric-500 top-20 -left-20"></div>
+        <div class="blob w-96 h-96 bg-neon-cyan bottom-20 -right-20"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Left content -->
+                <div class="reveal active">
+                    <div class="badge mb-6">
+                        <div class="online-dot"></div>
+                        Мастера на линии 24/7
+                    </div>
+
+                    <h1 class="font-display text-5xl md:text-6xl lg:text-7xl text-deep-900 leading-[1.05] mb-6 tracking-tight">
+                        Компьютерная <br>
+                        <span class="text-gradient">помощь</span> <br>
+                        <span class="text-deep-900 text-4xl md:text-5xl lg:text-6xl">с выездом на дом</span>
+                    </h1>
+                    
+                    <p class="text-slate-600 text-lg md:text-xl mb-8 max-w-xl leading-relaxed">
+                        Настройка ПК, удаление вирусов, установка Windows и программ, ремонт. <span class="font-semibold text-deep-900">Пятигорск и Железноводск</span>. Выезд мастера за 30 минут.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 mb-10">
+                        <a href="tel:89881186944" class="btn-primary font-semibold py-4 px-8 rounded-xl text-base flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-phone-volume"></i>
+                            <span>Вызвать мастера</span>
+                        </a>
+                        <a href="#prices" class="btn-outline font-semibold py-4 px-8 rounded-xl text-base flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-ruble-sign"></i>
+                            <span>Смотреть цены</span>
+                        </a>
+                    </div>
+
+                    <!-- Mini stats -->
+                    <div class="grid grid-cols-3 gap-6 pt-8 border-t border-slate-200">
+                        <div>
+                            <div class="stat-number">30</div>
+                            <div class="text-slate-600 text-xs uppercase tracking-wider mt-1">минут выезд</div>
+                        </div>
+                        <div>
+                            <div class="stat-number">12+</div>
+                            <div class="text-slate-600 text-xs uppercase tracking-wider mt-1">лет опыта</div>
+                        </div>
+                        <div>
+                            <div class="stat-number">5000+</div>
+                            <div class="text-slate-600 text-xs uppercase tracking-wider mt-1">клиентов</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right side - Terminal -->
+                <div class="relative reveal active stagger-2">
+                    <div class="relative">
+                        <!-- Terminal -->
+                        <div class="terminal">
+                            <div class="terminal-header">
+                                <div class="terminal-dot bg-red-500"></div>
+                                <div class="terminal-dot bg-yellow-500"></div>
+                                <div class="terminal-dot bg-green-500"></div>
+                                <span class="text-slate-400 text-xs ml-2 font-mono">it-doctor@system:~</span>
+                            </div>
+                            <div class="p-6 font-mono text-sm space-y-2">
+                                <div class="text-neon-green"><span class="text-neon-cyan">$</span> scan --system --deep</div>
+                                <div class="text-slate-400">[✓] Сканирование системы...</div>
+                                <div class="text-slate-400">[✓] Проверка реестра...</div>
+                                <div class="text-slate-400">[✓] Анализ автозагрузки...</div>
+                                <div class="text-yellow-400">[!] Обнаружено 3 угрозы</div>
+                                <div class="text-neon-green"><span class="text-neon-cyan">$</span> clean --threats --optimize</div>
+                                <div class="text-slate-400">[✓] Удаление вирусов...</div>
+                                <div class="text-slate-400">[✓] Оптимизация системы...</div>
+                                <div class="text-neon-green">[✓] Система работает идеально!</div>
+                                <div class="text-neon-cyan">Время работы: 18 мин <span class="animate-blink">_</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Floating badges -->
+                        <div class="absolute -top-6 -right-6 bg-white rounded-2xl shadow-xl p-4 animate-float hidden md:block">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-neon-green/10 rounded-xl flex items-center justify-center">
+                                    <i class="fa-solid fa-shield-halved text-neon-green text-xl"></i>
+                                </div>
+                                <div>
+                                    <div class="font-display text-lg text-deep-900 font-semibold">Гарантия</div>
+                                    <div class="text-xs text-slate-600">до 12 месяцев</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl p-4 animate-float hidden md:block" style="animation-delay: 1s;">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-electric-500/10 rounded-xl flex items-center justify-center">
+                                    <i class="fa-solid fa-bolt text-electric-500 text-xl"></i>
+                                </div>
+                                <div>
+                                    <div class="font-display text-lg text-deep-900 font-semibold">Быстро</div>
+                                    <div class="text-xs text-slate-600">от 30 минут</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ticker -->
+    <div class="bg-deep-900 py-4 overflow-hidden">
+        <div class="ticker-wrap">
+            <div class="ticker font-mono text-neon-cyan font-medium tracking-widest text-sm md:text-base">
+                <span class="mx-8">[ УДАЛЕНИЕ ВИРУСОВ ]</span>
+                <span class="mx-8">[ УСТАНОВКА WINDOWS ]</span>
+                <span class="mx-8">[ НАСТРОЙКА WI-FI ]</span>
+                <span class="mx-8">[ ЧИСТКА ОТ ПЫЛИ ]</span>
+                <span class="mx-8">[ ВОССТАНОВЛЕНИЕ ДАННЫХ ]</span>
+                <span class="mx-8">[ РЕМОНТ ПК ]</span>
+                <span class="mx-8">[ НАСТРОЙКА ПРОГРАММ ]</span>
+                <span class="mx-8">[ УДАЛЕНИЕ ВИРУСОВ ]</span>
+                <span class="mx-8">[ УСТАНОВКА WINDOWS ]</span>
+                <span class="mx-8">[ НАСТРОЙКА WI-FI ]</span>
+                <span class="mx-8">[ ЧИСТКА ОТ ПЫЛИ ]</span>
+                <span class="mx-8">[ ВОССТАНОВЛЕНИЕ ДАННЫХ ]</span>
+                <span class="mx-8">[ РЕМОНТ ПК ]</span>
+                <span class="mx-8">[ НАСТРОЙКА ПРОГРАММ ]</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="text-center reveal">
+                    <div class="w-16 h-16 mx-auto bg-electric-500/10 rounded-2xl flex items-center justify-center mb-4 feature-icon">
+                        <i class="fa-solid fa-truck-fast text-electric-500 text-2xl"></i>
+                    </div>
+                    <h3 class="font-display text-lg text-deep-900 mb-2">Выезд за 30 минут</h3>
+                    <p class="text-slate-600 text-sm">Мастера во всех районах Пятигорска и Железноводска</p>
+                </div>
+
+                <div class="text-center reveal stagger-1">
+                    <div class="w-16 h-16 mx-auto bg-neon-cyan/10 rounded-2xl flex items-center justify-center mb-4 feature-icon">
+                        <i class="fa-solid fa-shield-halved text-neon-cyan text-2xl"></i>
+                    </div>
+                    <h3 class="font-display text-lg text-deep-900 mb-2">Гарантия до 12 мес</h3>
+                    <p class="text-slate-600 text-sm">На все виды работ. Бесплатная повторная настройка</p>
+                </div>
+
+                <div class="text-center reveal stagger-2">
+                    <div class="w-16 h-16 mx-auto bg-neon-green/10 rounded-2xl flex items-center justify-center mb-4 feature-icon">
+                        <i class="fa-solid fa-ruble-sign text-neon-green text-2xl"></i>
+                    </div>
+                    <h3 class="font-display text-lg text-deep-900 mb-2">Честные цены</h3>
+                    <p class="text-slate-600 text-sm">Называем стоимость по телефону. Без скрытых доплат</p>
+                </div>
+
+                <div class="text-center reveal stagger-3">
+                    <div class="w-16 h-16 mx-auto bg-neon-purple/10 rounded-2xl flex items-center justify-center mb-4 feature-icon">
+                        <i class="fa-solid fa-clock text-neon-purple text-2xl"></i>
+                    </div>
+                    <h3 class="font-display text-lg text-deep-900 mb-2">Работаем 24/7</h3>
+                    <p class="text-slate-600 text-sm">Принимаем заявки круглосуточно, без выходных</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-slate-50 circuit-bg relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <div class="badge mb-4 mx-auto">Полный спектр услуг</div>
+                <h2 class="font-display text-4xl md:text-6xl text-deep-900 mb-4 tracking-tight">Решаем любые <span class="text-gradient">проблемы с ПК</span></h2>
+                <p class="text-slate-600 text-lg max-w-2xl mx-auto">От простой установки программы до сложного ремонта — наши мастера справятся с задачей любой сложности</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Service 1 -->
+                <div class="service-card bg-white rounded-2xl p-7 border border-slate-200 reveal">
+                    <div class="service-icon w-14 h-14 bg-electric-500/10 rounded-xl flex items-center justify-center mb-5 text-electric-500">
+                        <i class="fa-solid fa-virus-slash text-2xl"></i>
+                    </div>
+                    <h3 class="font-display text-xl text-deep-900 mb-2">Удаление вирусов</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">Полная очистка от вирусов, троянов, рекламного ПО. Установка надёжной защиты.</p>
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                        <span class="text-xs text-slate-500 font-mono">от 800 ₽</span>
+                        <a href="#signup" class="text-electric-500 text-sm font-semibold hover:text-electric-600 flex items-center gap-1">
+                            Заказать <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card bg-white rounded-2xl p-7 border border-slate-200 reveal stagger-1">
+                    <div class="service-icon w-14 h-14 bg-neon-cyan/10 rounded-xl flex items-center justify-center mb-5 text-neon-cyan">
+                        <i class="fa-solid fa-laptop-medical text-2xl"></i>
+                    </div>
+                    <h3 class="font-display text-xl text-deep-900 mb-2">Установка Windows</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">Установка Windows 10/11 с активацией, драйверами и базовым набором программ.</p>
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                        <span class="text-xs text-slate-500 font-mono">от 1 200 ₽</span>
+                        <a href="#signup" class="text-electric-500 text-sm font-semibold hover:text-electric-600 flex items-center gap-1">
+                            Заказать <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card bg-white rounded-2xl p-7 border border-slate-200 reveal stagger-2">
+                    <div class="service-icon w-14 h-14 bg-neon-green/10 rounded-xl flex items-center justify-center mb-5 text-neon-green">
+                        <i class="fa-solid fa-fan text-2xl"></i>
+                    </div>
+                    <h3 class="font-display text-xl text-deep-900 mb-2">Чистка от пыли</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">Разборка, чистка от пыли, замена термопасты. Ноутбук перестанет греться и шуметь.</p>
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                        <span class="text-xs text-slate-500 font-mono">от 1 000 ₽</span>
+                        <a href="#signup" class="text-electric-500 text-sm font-semibold hover:text-electric-600 flex items-center gap-1">
+                            Заказать <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card bg-white rounded-2xl p-7 border border-slate-200 reveal">
+                    <div class="service-icon w-14 h-14 bg-neon-purple/10 rounded-xl flex items-center justify-center mb-5 text-neon-purple">
+                        <i class="fa-solid fa-wifi text-2xl"></i>
+                    </div>
+                    <h3 class="font-display text-xl text-deep-900 mb-2">Настройка Wi-Fi</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">Настройка роутера, устранение мёртвых зон, подключение всех устройств в доме.</p>
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                        <span class="text-xs text-slate-500 font-mono">от 800 ₽</span>
+                        <a href="#signup" class="text-electric-500 text-sm font-semibold hover:text-electric-600 flex items-center gap-1">
+                            Заказать <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card bg-white rounded-2xl p-7 border border-slate-200 reveal stagger-1">
+                    <div class="service-icon w-14 h-14 bg-electric-500/10 rounded-xl flex items-center justify-center mb-5 text-electric-500">
+                        <i class="fa-solid fa-download text-2xl"></i>
+                    </div>
+                    <h3 class="font-display text-xl text-deep-900 mb-2">Установка программ</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">Office, антивирусы, браузеры, мессенджеры, графические редакторы и любые другие программы.</p>
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                        <span class="text-xs text-slate-500 font-mono">от 300 ₽</span>
+                        <a href="#signup" class="text-electric-500 text-sm font-semibold hover:text-electric-600 flex items-center gap-1">
+                            Заказать <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-card bg-white rounded-2xl p-7 border border-slate-200 reveal stagger-2">
+                    <div class="service-icon w-14 h-14 bg-neon-cyan/10 rounded-xl flex items-center justify-center mb-5 text-neon-cyan">
+                        <i class="fa-solid fa-database text-2xl"></i>
+                    </div>
+                    <h3 class="font-display text-xl text-deep-900 mb-2">Восстановление данных</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">Восстановление удалённых файлов, фото, документов с HDD, SSD, флешек и карт памяти.</p>
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                        <span class="text-xs text-slate-500 font-mono">от 1 500 ₽</span>
+                        <a href="#signup" class="text-electric-500 text-sm font-semibold hover:text-electric-600 flex items-center gap-1">
+                            Заказать <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 7 -->
+                <div class="service-card bg-white rounded-2xl p-7 border border-slate-200 reveal">
+                    <div class="service-icon w-14 h-14 bg-neon-green/10 rounded-xl flex items-center justify-center mb-5 text-neon-green">
+                        <i class="fa-solid fa-screwdriver-wrench text-2xl"></i>
+                    </div>
+                    <h3 class="font-display text-xl text-deep-900 mb-2">Ремонт компьютеров</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">Диагностика и ремонт ПК и ноутбуков. Замена комплектующих, ремонт материнских плат.</p>
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                        <span class="text-xs text-slate-500 font-mono">от 500 ₽</span>
+                        <a href="#signup" class="text-electric-500 text-sm font-semibold hover:text-electric-600 flex items-center gap-1">
+                            Заказать <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 8 -->
+                <div class="service-card bg-white rounded-2xl p-7 border border-slate-200 reveal stagger-1">
+                    <div class="service-icon w-14 h-14 bg-neon-purple/10 rounded-xl flex items-center justify-center mb-5 text-neon-purple">
+                        <i class="fa-solid fa-gauge-high text-2xl"></i>
+                    </div>
+                    <h3 class="font-display text-xl text-deep-900 mb-2">Ускорение ПК</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">Оптимизация системы, чистка автозагрузки, апгрейд до SSD. Компьютер снова летает.</p>
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                        <span class="text-xs text-slate-500 font-mono">от 1 000 ₽</span>
+                        <a href="#signup" class="text-electric-500 text-sm font-semibold hover:text-electric-600 flex items-center gap-1">
+                            Заказать <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 9 -->
+                <div class="service-card bg-white rounded-2xl p-7 border border-slate-200 reveal stagger-2">
+                    <div class="service-icon w-14 h-14 bg-electric-500/10 rounded-xl flex items-center justify-center mb-5 text-electric-500">
+                        <i class="fa-solid fa-tv text-2xl"></i>
+                    </div>
+                    <h3 class="font-display text-xl text-deep-900 mb-2">Настройка ТВ и техники</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">Smart TV, принтеры, сканеры, камеры видеонаблюдения. Подключим и настроим всё.</p>
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                        <span class="text-xs text-slate-500 font-mono">от 700 ₽</span>
+                        <a href="#signup" class="text-electric-500 text-sm font-semibold hover:text-electric-600 flex items-center gap-1">
+                            Заказать <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12 reveal">
+                <a href="tel:89881186944" class="btn-primary font-semibold py-4 px-8 rounded-xl inline-flex items-center gap-3">
+                    <i class="fa-solid fa-phone"></i>
+                    Не нашли свою проблему? Звоните!
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prices Section -->
+    <section id="prices" class="py-24 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <div class="badge mb-4 mx-auto">Прозрачные цены</div>
+                <h2 class="font-display text-4xl md:text-6xl text-deep-900 mb-4 tracking-tight">Прайс-лист <span class="text-gradient">на услуги</span></h2>
+                <p class="text-slate-600 text-lg max-w-2xl mx-auto">Фиксированные цены. Выезд мастера в Пятигорске и Железноводске — <span class="font-semibold text-deep-900">бесплатно</span></p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Price list 1 -->
+                <div class="bg-slate-50 rounded-3xl p-8 border border-slate-200 reveal">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 bg-electric-500 rounded-xl flex items-center justify-center">
+                            <i class="fa-solid fa-laptop text-white text-xl"></i>
+                        </div>
+                        <h3 class="font-display text-2xl text-deep-900">Программные работы</h3>
+                    </div>
+
+                    <div class="space-y-1">
+                        <div class="price-row flex justify-between items-center py-3 px-3 rounded-lg">
+                            <span class="text-deep-900 font-medium">Установка Windows 10/11</span>
+                            <span class="font-mono font-bold text-electric-500">1 200 ₽</span>
+                        </div>
+                        <div class="price-row flex justify-between items-center py-3 px-3 rounded-lg">
+                            <span class="text-deep-900 font-medium">Удаление вирусов</span>
+                            <span class="font-mono font-bold text-electric-500">800 ₽</span>
+                        </div>
+                        <div class="price-row flex justify-between items-center py-3 px-3 rounded-lg">
+                            <span class="text-deep-900 font-medium">Установка антивируса</span>
+                            <span class="font-mono font-bold text-electric-500">500 ₽</span>
+                        </div>
+                        <div class="price-row flex justify-between items-center py-3 px-3 rounded-lg">
+                            <span class="text-deep-900 font-medium">Установка программы</span>
+                            <span class="font-mono font-bold text-electric-500">300 ₽</span>
+                        </div>
+                        <div class="price-row flex justify-between items-center py-3 px-3 rounded-lg">
+                            <span class="text-deep-900 font-medium">Настройка Office</span>
+                            <span class="font-mono font-bold text-electric-500">500 ₽</span>
+                        </div>
+                        <div class="price-row flex justify-between items-center py-3 px-3 rounded-lg">
+                            <span class="text-deep-900 font-medium">Оптимизация системы</span>
+                            <span class="font-mono font-bold text-electric-500">1 000 ₽</span>
+                        </div>
+                        <div class="price-row flex justify-between items-center py-3 px-3 rounded-lg">
+                            <span class="text-deep-900 font-medium">Восстановление данных</span>
+                            <span class="font-mono font-bold text-electric-500">от 1 500 ₽</span>
+                        </div>
+                        <div class="price-row flex justify-between items-center py-3 px-3 rounded-lg">
+                            <span class="text-deep-900 font-medium">Настройка роутера Wi-Fi</span>
+                            <span class="font-mono font-bold text-electric-500">800 ₽</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Price list 2 -->
+                <div class="bg-slate-50 rounded-3xl p-8 border border-slate-200 reveal stagger-1">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 bg-neon-cyan rounded-xl flex items-center justify-center">
+                            <i class="fa-solid fa-screwdriver-wrench text-white text-xl"></i>
+                        </div>
+                        <h3 class="font-display text-2xl text-deep-900">Аппаратные работы</h3>
+                    </div>
+
+                    <div class="space-y-1">
+                        <div class="price-row flex justify-between items-center py-3 px-3 rounded-lg">
+                            <span class="text-deep-900 font-medium">Диагностика ПК</span>
+                            <span class="font-mono font-bold text-neon-cyan">Бесплатно</span>
+                        </div>
+                        <div class="price-row flex justify-between items-center py-3 px-3 rounded-lg">
+                            <span class="text-deep-900 font-medium">Чистка ПК от пыли</span>
+                            <span class="font-mono font-bold text-neon-cyan">1 000 ₽</span>
+                        </div>
+                        <div class="price-row flex justify-between items-center py-3 px-3 rounded-lg">
+                            <span class="text-deep-900 font-medium">Чистка ноутбука</span>
+                            <span class="font-mono font-bold text-neon-cyan">1 500 ₽</span>
+                        </div>
+                        <div class="price-row flex justify-between items-center py-3 px-3 rounded-lg">
+                            <span class="text-deep-900 font-medium">Замена термопасты</span>
+                            <span class="font-mono font-bold text-neon-cyan">500 ₽</span>
+                        </div>
+                        <div class="price-row flex justify-between items-center py-3 px-3 rounded-lg">
+                            <span class="text-deep-900 font-medium">Установка SSD/HDD</span>
+                            <span class="font-mono font-bold text-neon-cyan">700 ₽</span>
+                        </div>
+                        <div class="price-row flex justify-between items-center py-3 px-3 rounded-lg">
+                            <span class="text-deep-900 font-medium">Добавление оперативки</span>
+                            <span class="font-mono font-bold text-neon-cyan">500 ₽</span>
+                        </div>
+                        <div class="price-row flex justify-between items-center py-3 px-3 rounded-lg">
+                            <span class="text-deep-900 font-medium">Сборка ПК под ключ</span>
+                            <span class="font-mono font-bold text-neon-cyan">2 500 ₽</span>
+                        </div>
+                        <div class="price-row flex justify-between items-center py-3 px-3 rounded-lg">
+                            <span class="text-deep-900 font-medium">Ремонт материнской платы</span>
+                            <span class="font-mono font-bold text-neon-cyan">от 2 000 ₽</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Note -->
+            <div class="mt-8 bg-gradient-to-r from-electric-500 to-neon-cyan rounded-2xl p-6 text-white reveal">
+                <div class="flex flex-col md:flex-row items-center gap-4">
+                    <div class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fa-solid fa-circle-info text-2xl"></i>
+                    </div>
+                    <div class="flex-1 text-center md:text-left">
+                        <div class="font-display text-lg font-bold mb-1">Выезд мастера — бесплатно!</div>
+                        <div class="text-white/90 text-sm">При заказе любых работ выезд по Пятигорску и Железноводску не оплачивается. Точная стоимость озвучивается по телефону.</div>
+                    </div>
+                    <a href="tel:89881186944" class="bg-white text-electric-500 font-semibold py-3 px-6 rounded-xl flex items-center gap-2 hover:bg-slate-50 transition-colors">
+                        <i class="fa-solid fa-phone"></i> Позвонить
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how" class="py-24 bg-deep-900 circuit-bg-dark relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-electric-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-neon-cyan/10 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <div class="badge mb-4 mx-auto bg-white/10 text-neon-cyan border-neon-cyan/30">Как мы работаем</div>
+                <h2 class="font-display text-4xl md:text-6xl text-white mb-4 tracking-tight">4 шага до <span class="text-gradient-neon">решения проблемы</span></h2>
+                <p class="text-slate-300 text-lg max-w-2xl mx-auto">Простой и понятный процесс — от звонка до полностью работающего компьютера</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="step-card glass-dark rounded-2xl p-7 reveal">
+                    <div class="step-number">01</div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 bg-electric-500 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-phone-volume text-white text-xl"></i>
+                        </div>
+                        <h3 class="font-display text-xl text-white mb-2">Вы звоните</h3>
+                        <p class="text-slate-300 text-sm font-light leading-relaxed">Описываете проблему по телефону. Мы называем точную стоимость и время приезда мастера.</p>
+                    </div>
+                </div>
+
+                <div class="step-card glass-dark rounded-2xl p-7 reveal stagger-1">
+                    <div class="step-number">02</div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 bg-neon-cyan rounded-xl flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-truck-fast text-white text-xl"></i>
+                        </div>
+                        <h3 class="font-display text-xl text-white mb-2">Мастер едет</h3>
+                        <p class="text-slate-300 text-sm font-light leading-relaxed">Мастер приезжает в течение 30 минут со всем необходимым оборудованием и запчастями.</p>
+                    </div>
+                </div>
+
+                <div class="step-card glass-dark rounded-2xl p-7 reveal stagger-2">
+                    <div class="step-number">03</div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 bg-neon-green rounded-xl flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-screwdriver-wrench text-white text-xl"></i>
+                        </div>
+                        <h3 class="font-display text-xl text-white mb-2">Решаем проблему</h3>
+                        <p class="text-slate-300 text-sm font-light leading-relaxed">Диагностика и ремонт на месте. 90% проблем решаем сразу, без необходимости везти ПК в сервис.</p>
+                    </div>
+                </div>
+
+                <div class="step-card glass-dark rounded-2xl p-7 reveal stagger-3">
+                    <div class="step-number">04</div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 bg-neon-purple rounded-xl flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-circle-check text-white text-xl"></i>
+                        </div>
+                        <h3 class="font-display text-xl text-white mb-2">Оплата и гарантия</h3>
+                        <p class="text-slate-300 text-sm font-light leading-relaxed">Оплата только после выполненной работы. Выдаём гарантийный талон на срок до 12 месяцев.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Masters Section -->
+    <section id="masters" class="py-24 bg-slate-50 circuit-bg relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <div class="badge mb-4 mx-auto">Наша команда</div>
+                <h2 class="font-display text-4xl md:text-6xl text-deep-900 mb-4 tracking-tight">Мастера <span class="text-gradient">с опытом</span></h2>
+                <p class="text-slate-600 text-lg max-w-2xl mx-auto">Сертифицированные специалисты с многолетним стажем. Знаем всё о ПК, ноутбуках и сетях</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Master 1 -->
+                <div class="master-card bg-white rounded-3xl overflow-hidden shadow-sm reveal">
+                    <div class="relative h-72 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=600&auto=format&fit=crop" alt="Мастер" class="master-image w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-white/95 backdrop-blur-sm rounded-full px-3 py-1 flex items-center gap-1">
+                            <div class="online-dot"></div>
+                            <span class="text-deep-900 text-xs font-bold">На смене</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display text-xl text-deep-900 mb-1">Алексей Петров</h3>
+                        <div class="text-electric-500 text-xs tracking-wider uppercase font-mono font-bold mb-3">Старший мастер</div>
+                        <p class="text-slate-600 text-sm mb-4">15 лет опыта. Специалист по ремонту ноутбуков и восстановлению данных.</p>
+                        <div class="flex items-center gap-2 text-xs text-slate-500">
+                            <i class="fa-solid fa-star text-yellow-500"></i>
+                            <span>Рейтинг 4.9 • 1200+ заказов</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Master 2 -->
+                <div class="master-card bg-white rounded-3xl overflow-hidden shadow-sm reveal stagger-1">
+                    <div class="relative h-72 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=600&auto=format&fit=crop" alt="Мастер" class="master-image w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-white/95 backdrop-blur-sm rounded-full px-3 py-1 flex items-center gap-1">
+                            <div class="online-dot"></div>
+                            <span class="text-deep-900 text-xs font-bold">На смене</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display text-xl text-deep-900 mb-1">Дмитрий Соколов</h3>
+                        <div class="text-electric-500 text-xs tracking-wider uppercase font-mono font-bold mb-3">Системный администратор</div>
+                        <p class="text-slate-600 text-sm mb-4">12 лет опыта. Эксперт по сетям, Wi-Fi и настройке серверов для бизнеса.</p>
+                        <div class="flex items-center gap-2 text-xs text-slate-500">
+                            <i class="fa-solid fa-star text-yellow-500"></i>
+                            <span>Рейтинг 5.0 • 980+ заказов</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Master 3 -->
+                <div class="master-card bg-white rounded-3xl overflow-hidden shadow-sm reveal stagger-2">
+                    <div class="relative h-72 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?q=80&w=600&auto=format&fit=crop" alt="Мастер" class="master-image w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-white/95 backdrop-blur-sm rounded-full px-3 py-1 flex items-center gap-1">
+                            <div class="online-dot"></div>
+                            <span class="text-deep-900 text-xs font-bold">На смене</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display text-xl text-deep-900 mb-1">Игорь Волков</h3>
+                        <div class="text-electric-500 text-xs tracking-wider uppercase font-mono font-bold mb-3">Мастер по вирусам</div>
+                        <p class="text-slate-600 text-sm mb-4">10 лет опыта. Специалист по удалению вирусов и защите информации.</p>
+                        <div class="flex items-center gap-2 text-xs text-slate-500">
+                            <i class="fa-solid fa-star text-yellow-500"></i>
+                            <span>Рейтинг 4.8 • 850+ заказов</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Master 4 -->
+                <div class="master-card bg-white rounded-3xl overflow-hidden shadow-sm reveal stagger-3">
+                    <div class="relative h-72 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=600&auto=format&fit=crop" alt="Мастер" class="master-image w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-white/95 backdrop-blur-sm rounded-full px-3 py-1 flex items-center gap-1">
+                            <div class="online-dot"></div>
+                            <span class="text-deep-900 text-xs font-bold">На смене</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display text-xl text-deep-900 mb-1">Сергей Морозов</h3>
+                        <div class="text-electric-500 text-xs tracking-wider uppercase font-mono font-bold mb-3">Мастер-универсал</div>
+                        <p class="text-slate-600 text-sm mb-4">8 лет опыта. Настройка любой техники, установка ПО, обучение пользователей.</p>
+                        <div class="flex items-center gap-2 text-xs text-slate-500">
+                            <i class="fa-solid fa-star text-yellow-500"></i>
+                            <span>Рейтинг 4.9 • 720+ заказов</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-24 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <div class="badge mb-4 mx-auto">Отзывы клиентов</div>
+                <h2 class="font-display text-4xl md:text-6xl text-deep-900 mb-4 tracking-tight">Нам <span class="text-gradient">доверяют</span></h2>
+                <p class="text-slate-600 text-lg max-w-2xl mx-auto">Более 5000 довольных клиентов в Пятигорске и Железноводске</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Review 1 -->
+                <div class="review-card bg-slate-50 rounded-3xl p-7 border border-slate-200 reveal">
+                    <div class="flex text-yellow-500 mb-4 gap-1">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-deep-900 mb-6 leading-relaxed">"Ноутбук ужасно тормозил, грелся и выключался. Мастер приехал через 25 минут, почистил, поменял термопасту, поставил SSD. Теперь летает! Цена как и сказали по телефону, без сюрпризов."</p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-200">
+                        <div class="w-12 h-12 bg-gradient-to-br from-electric-500 to-neon-cyan rounded-full flex items-center justify-center text-white font-bold">ЕМ</div>
+                        <div>
+                            <div class="font-semibold text-deep-900">Елена М.</div>
+                            <div class="text-slate-500 text-xs">Пятигорск</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="review-card bg-slate-50 rounded-3xl p-7 border border-slate-200 reveal stagger-1">
+                    <div class="flex text-yellow-500 mb-4 gap-1">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-deep-900 mb-6 leading-relaxed">"Поймал вирусы, банк заблокировал карту. Позвонил в IT-Доктор — мастер приехал, всё вычистил, поставил нормальный антивирус. Объяснил, как не попадаться на такие штуки. Спасибо!"</p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-200">
+                        <div class="w-12 h-12 bg-gradient-to-br from-neon-cyan to-neon-green rounded-full flex items-center justify-center text-white font-bold">АК</div>
+                        <div>
+                            <div class="font-semibold text-deep-900">Андрей К.</div>
+                            <div class="text-slate-500 text-xs">Железноводск</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="review-card bg-slate-50 rounded-3xl p-7 border border-slate-200 reveal stagger-2">
+                    <div class="flex text-yellow-500 mb-4 gap-1">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-deep-900 mb-6 leading-relaxed">"Настраивали Wi-Fi в большом доме — интернет не ловил в спальнях. Мастер всё продумал, поставил дополнительные точки доступа. Теперь сигнал везде отличный. Рекомендую!"</p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-200">
+                        <div class="w-12 h-12 bg-gradient-to-br from-neon-purple to-electric-500 rounded-full flex items-center justify-center text-white font-bold">МС</div>
+                        <div>
+                            <div class="font-semibold text-deep-900">Марина С.</div>
+                            <div class="text-slate-500 text-xs">Пятигорск</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 reveal">
+                <div class="text-center">
+                    <div class="stat-number">5000+</div>
+                    <div class="text-slate-600 text-sm mt-2">Довольных клиентов</div>
+                </div>
+                <div class="text-center">
+                    <div class="stat-number">4.9</div>
+                    <div class="text-slate-600 text-sm mt-2 flex items-center justify-center gap-1">
+                        <i class="fa-solid fa-star text-yellow-500 text-xs"></i> Средний рейтинг
+                    </div>
+                </div>
+                <div class="text-center">
+                    <div class="stat-number">98%</div>
+                    <div class="text-slate-600 text-sm mt-2">Рекомендуют нас</div>
+                </div>
+                <div class="text-center">
+                    <div class="stat-number">12</div>
+                    <div class="text-slate-600 text-sm mt-2">Лет на рынке</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-24 bg-slate-50 circuit-bg relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <div class="badge mb-4 mx-auto">FAQ</div>
+                <h2 class="font-display text-4xl md:text-5xl text-deep-900 mb-4 tracking-tight">Частые <span class="text-gradient">вопросы</span></h2>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 reveal">
+                    <button class="w-full flex items-center justify-between text-left p-6" onclick="toggleFAQ(this)">
+                        <span class="font-semibold text-deep-900 text-lg pr-4">Сколько стоит выезд мастера?</span>
+                        <i class="fa-solid fa-plus text-electric-500 transition-transform"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-6 text-slate-600 leading-relaxed">
+                        Выезд мастера по Пятигорску и Железноводску — <strong>бесплатно</strong> при заказе любых работ. Если мастер приехал, а вы отказались от ремонта — оплачивается только диагностика (300 ₽).
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 reveal stagger-1">
+                    <button class="w-full flex items-center justify-between text-left p-6" onclick="toggleFAQ(this)">
+                        <span class="font-semibold text-deep-900 text-lg pr-4">Как быстро приедет мастер?</span>
+                        <i class="fa-solid fa-plus text-electric-500 transition-transform"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-6 text-slate-600 leading-relaxed">
+                        В среднем мастер приезжает в течение 30 минут после звонка. В часы пик (вечер будних дней) — до 60 минут. Точное время называем при оформлении заявки.
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 reveal stagger-2">
+                    <button class="w-full flex items-center justify-between text-left p-6" onclick="toggleFAQ(this)">
+                        <span class="font-semibold text-deep-900 text-lg pr-4">Работаете ли вы в выходные и праздники?</span>
+                        <i class="fa-solid fa-plus text-electric-500 transition-transform"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-6 text-slate-600 leading-relaxed">
+                        Да, мы работаем <strong>круглосуточно, 7 дней в неделю</strong>, включая праздники. Стоимость услуг в выходные и ночное время не меняется.
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 reveal stagger-3">
+                    <button class="w-full flex items-center justify-between text-left p-6" onclick="toggleFAQ(this)">
+                        <span class="font-semibold text-deep-900 text-lg pr-4">Даёте ли вы гарантию на работы?</span>
+                        <i class="fa-solid fa-plus text-electric-500 transition-transform"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-6 text-slate-600 leading-relaxed">
+                        Да, на все виды работ предоставляется гарантия от 3 до 12 месяцев. Если проблема повторится в гарантийный период — приедем и исправим бесплатно. Выдаём официальный гарантийный талон.
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 reveal">
+                    <button class="w-full flex items-center justify-between text-left p-6" onclick="toggleFAQ(this)">
+                        <span class="font-semibold text-deep-900 text-lg pr-4">Можно ли оплатить картой?</span>
+                        <i class="fa-solid fa-plus text-electric-500 transition-transform"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-6 text-slate-600 leading-relaxed">
+                        Да, принимаем оплату наличными, банковской картой (у мастера есть терминал), переводом по номеру телефона (СБП), а также на расчётный счёт для юридических лиц.
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 reveal stagger-1">
+                    <button class="w-full flex items-center justify-between text-left p-6" onclick="toggleFAQ(this)">
+                        <span class="font-semibold text-deep-900 text-lg pr-4">Работаете с юридическими лицами?</span>
+                        <i class="fa-solid fa-plus text-electric-500 transition-transform"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-6 text-slate-600 leading-relaxed">
+                        Да, обслуживаем офисы, магазины, кафе и другие организации. Работаем по договору, предоставляем полный пакет закрывающих документов. Возможно абонентское обслуживание.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Signup Section -->
+    <section id="signup" class="py-24 bg-gradient-to-br from-deep-900 to-deep-800 circuit-bg-dark relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-electric-500/20 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-neon-cyan/20 rounded-full blur-3xl"></div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12 reveal">
+                <div class="badge mb-4 mx-auto bg-white/10 text-neon-cyan border-neon-cyan/30">
+                    <i class="fa-solid fa-bolt"></i>
+                    Быстрая заявка
+                </div>
+                <h2 class="font-display text-4xl md:text-5xl text-white mb-4 tracking-tight">Вызовите мастера <span class="text-gradient-neon">прямо сейчас</span></h2>
+                <p class="text-slate-300 text-lg max-w-2xl mx-auto">Оставьте заявку — перезвоним в течение 5 минут, уточним детали и отправим мастера</p>
+            </div>
+
+            <form class="bg-white rounded-3xl p-8 md:p-12 reveal" onsubmit="handleSubmit(event)">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-slate-600 text-xs uppercase tracking-wider font-semibold mb-2">Имя</label>
+                        <input type="text" required class="w-full bg-slate-50 border border-slate-200 focus:border-electric-500 text-deep-900 px-4 py-3.5 rounded-xl outline-none transition-colors" placeholder="Ваше имя">
+                    </div>
+                    <div>
+                        <label class="block text-slate-600 text-xs uppercase tracking-wider font-semibold mb-2">Телефон</label>
+                        <input type="tel" required class="w-full bg-slate-50 border border-slate-200 focus:border-electric-500 text-deep-900 px-4 py-3.5 rounded-xl outline-none transition-colors" placeholder="+7 (___) ___-__-__">
+                    </div>
+                    <div>
+                        <label class="block text-slate-600 text-xs uppercase tracking-wider font-semibold mb-2">Тип услуги</label>
+                        <select class="w-full bg-slate-50 border border-slate-200 focus:border-electric-500 text-deep-900 px-4 py-3.5 rounded-xl outline-none transition-colors">
+                            <option>Удаление вирусов</option>
+                            <option>Установка Windows</option>
+                            <option>Чистка от пыли</option>
+                            <option>Настройка Wi-Fi</option>
+                            <option>Установка программ</option>
+                            <option>Восстановление данных</option>
+                            <option>Ремонт ПК/ноутбука</option>
+                            <option>Ускорение компьютера</option>
+                            <option>Другое</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-slate-600 text-xs uppercase tracking-wider font-semibold mb-2">Город</label>
+                        <select class="w-full bg-slate-50 border border-slate-200 focus:border-electric-500 text-deep-900 px-4 py-3.5 rounded-xl outline-none transition-colors">
+                            <option>Пятигорск</option>
+                            <option>Железноводск</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-slate-600 text-xs uppercase tracking-wider font-semibold mb-2">Опишите проблему</label>
+                    <textarea rows="3" class="w-full bg-slate-50 border border-slate-200 focus:border-electric-500 text-deep-900 px-4 py-3.5 rounded-xl outline-none transition-colors resize-none" placeholder="Расскажите, что случилось с компьютером"></textarea>
+                </div>
+
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4 pt-6 border-t border-slate-200">
+                    <label class="flex items-start gap-3 text-slate-600 text-sm cursor-pointer">
+                        <input type="checkbox" required class="mt-1 accent-electric-500">
+                        <span>Согласен с обработкой персональных данных</span>
+                    </label>
+                    <button type="submit" class="btn-primary font-semibold py-4 px-10 rounded-xl flex items-center gap-3">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Вызвать мастера</span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Or call -->
+            <div class="text-center mt-8 reveal">
+                <p class="text-slate-300 mb-3">Или позвоните напрямую:</p>
+                <a href="tel:89881186944" class="inline-flex items-center gap-3 text-white font-display text-3xl md:text-4xl font-bold hover:text-neon-cyan transition-colors">
+                    <i class="fa-solid fa-phone-volume text-neon-cyan"></i>
+                    8 (988) 118-69-44
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacts Section -->
+    <section id="contacts" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="reveal">
+                    <div class="badge mb-4">Контакты</div>
+                    <h2 class="font-display text-4xl md:text-5xl text-deep-900 mb-6 tracking-tight">Свяжитесь <span class="text-gradient">с нами</span></h2>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-electric-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-phone text-electric-500 text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-deep-900 text-lg mb-1">Телефон</div>
+                                <a href="tel:89881186944" class="text-slate-600 hover:text-electric-500 transition-colors text-lg">8 (988) 118-69-44</a>
+                                <div class="text-xs text-slate-500 mt-1">Круглосуточно, без выходных</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-neon-cyan/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-location-dot text-neon-cyan text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-deep-900 text-lg mb-1">Зона обслуживания</div>
+                                <div class="text-slate-600">Пятигорск, Железноводск<br>и ближайшие населённые пункты</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-neon-green/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-envelope text-neon-green text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-deep-900 text-lg mb-1">Email</div>
+                                <a href="mailto:info@it-doctor-kmv.ru" class="text-slate-600 hover:text-electric-500 transition-colors">info@it-doctor-kmv.ru</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-neon-purple/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-clock text-neon-purple text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-deep-900 text-lg mb-1">Режим работы</div>
+                                <div class="text-slate-600">Круглосуточно, 24/7<br>Без выходных и праздников</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3 mt-8">
+                        <a href="https://wa.me/89881186944" class="w-12 h-12 bg-slate-50 hover:bg-neon-green hover:text-white text-deep-900 rounded-xl flex items-center justify-center transition-all border border-slate-200">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-slate-50 hover:bg-electric-500 hover:text-white text-deep-900 rounded-xl flex items-center justify-center transition-all border border-slate-200">
+                            <i class="fa-brands fa-telegram text-xl"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-slate-50 hover:bg-electric-500 hover:text-white text-deep-900 rounded-xl flex items-center justify-center transition-all border border-slate-200">
+                            <i class="fa-brands fa-vk text-xl"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-slate-50 hover:bg-neon-purple hover:text-white text-deep-900 rounded-xl flex items-center justify-center transition-all border border-slate-200">
+                            <i class="fa-brands fa-avito text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="reveal stagger-2">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl h-[500px]">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d174604.5579431448!2d42.85354875!3d44.0453455!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x404d43d953c6c7b1%3A0x6334e7c30a8b9b0!2z0J3QvtCy0YHQutC-0LLRgdC60LDRjyDQvtCx0Lsu!5e0!3m2!1sru!2sru!4v1700000000000!5m2!1sru!2sru" 
+                                width="100%" height="100%" 
+                                style="border:0;" 
+                                allowfullscreen="" loading="lazy">
+                        </iframe>
+                        <div class="absolute top-4 left-4 bg-white rounded-2xl shadow-lg px-4 py-3 flex items-center gap-3">
+                            <div class="w-10 h-10 bg-gradient-to-br from-electric-500 to-neon-cyan rounded-xl flex items-center justify-center">
+                                <i class="fa-solid fa-microchip text-white"></i>
+                            </div>
+                            <div>
+                                <div class="font-display text-deep-900 font-bold">IT-Доктор</div>
+                                <div class="text-slate-500 text-xs">Компьютерная помощь</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-deep-900 text-white pt-16 pb-24 md:pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <a href="#" class="flex items-center gap-3 mb-6">
+                        <div class="w-11 h-11 bg-gradient-to-br from-electric-500 to-neon-cyan rounded-xl flex items-center justify-center">
+                            <i class="fa-solid fa-microchip text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="font-display text-xl">IT-Доктор</span>
+                            <div class="text-[10px] text-neon-cyan tracking-[0.2em] uppercase font-mono">Computer Help</div>
+                        </div>
+                    </a>
+                    <p class="text-slate-300 max-w-sm mb-6 leading-relaxed">
+                        Профессиональная компьютерная помощь в Пятигорске и Железноводске. Работаем с 2013 года. Более 5000 довольных клиентов.
+                    </p>
+                    <a href="tel:89881186944" class="inline-flex items-center gap-2 text-white font-display text-2xl font-bold hover:text-neon-cyan transition-colors">
+                        <i class="fa-solid fa-phone-volume text-neon-cyan"></i>
+                        8 (988) 118-69-44
+                    </a>
+                </div>
+
+                <div>
+                    <h4 class="font-display text-lg mb-6">Услуги</h4>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li><a href="#services" class="hover:text-neon-cyan transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[8px] text-neon-cyan"></i> Удаление вирусов</a></li>
+                        <li><a href="#services" class="hover:text-neon-cyan transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[8px] text-neon-cyan"></i> Установка Windows</a></li>
+                        <li><a href="#services" class="hover:text-neon-cyan transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[8px] text-neon-cyan"></i> Чистка от пыли</a></li>
+                        <li><a href="#services" class="hover:text-neon-cyan transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[8px] text-neon-cyan"></i> Настройка Wi-Fi</a></li>
+                        <li><a href="#services" class="hover:text-neon-cyan transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[8px] text-neon-cyan"></i> Ремонт ПК</a></li>
+                        <li><a href="#prices" class="hover:text-neon-cyan transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[8px] text-neon-cyan"></i> Все цены</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display text-lg mb-6">Информация</h4>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li><a href="#how" class="hover:text-neon-cyan transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[8px] text-neon-cyan"></i> Как мы работаем</a></li>
+                        <li><a href="#masters" class="hover:text-neon-cyan transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[8px] text-neon-cyan"></i> Наши мастера</a></li>
+                        <li><a href="#reviews" class="hover:text-neon-cyan transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[8px] text-neon-cyan"></i> Отзывы</a></li>
+                        <li><a href="#contacts" class="hover:text-neon-cyan transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[8px] text-neon-cyan"></i> Контакты</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-slate-400 text-xs">© 2026 IT-Доктор. Компьютерная помощь в Пятигорске и Железноводске</p>
+                <p class="text-slate-400 text-xs">Ваш ПК в надёжных руках</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Bar -->
+    <div class="fixed bottom-0 left-0 w-full bg-white border-t border-slate-200 p-3 md:hidden z-50 mobile-bottom-bar">
+        <div class="flex gap-2">
+            <a href="tel:89881186944" class="flex-1 bg-slate-50 border border-slate-200 text-deep-900 font-semibold py-3 text-xs tracking-wider uppercase flex items-center justify-center gap-2 rounded-xl">
+                <i class="fa-solid fa-phone text-electric-500"></i> Звонок
+            </a>
+            <a href="#signup" class="flex-[2] btn-primary font-semibold py-3 text-xs tracking-wider uppercase flex items-center justify-center gap-2 rounded-xl">
+                <i class="fa-solid fa-bolt"></i> Вызвать мастера
+            </a>
+            <a href="https://wa.me/89881186944" class="flex-1 bg-slate-50 border border-slate-200 text-deep-900 font-semibold py-3 text-xs tracking-wider uppercase flex items-center justify-center gap-2 rounded-xl">
+                <i class="fa-brands fa-whatsapp text-neon-green"></i> MAX
+            </a>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Preloader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('preloader').classList.add('hidden');
+            }, 1500);
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+        });
+
+        // Reveal on scroll
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            const elementVisible = 100;
+            revealElements.forEach((reveal) => {
+                const elementTop = reveal.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+
+        // FAQ toggle
+        function toggleFAQ(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('i');
+            content.classList.toggle('open');
+            if (content.classList.contains('open')) {
+                icon.classList.remove('fa-plus');
+                icon.classList.add('fa-minus');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                icon.classList.remove('fa-minus');
+                icon.classList.add('fa-plus');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Form submit
+        function handleSubmit(event) {
+            event.preventDefault();
+            const btn = event.target.querySelector('button[type="submit"]');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-check"></i> Заявка отправлена!';
+            btn.classList.add('bg-neon-green');
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+                btn.classList.remove('bg-neon-green');
+                event.target.reset();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
